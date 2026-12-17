@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>typesite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <button class="brand" id="brand-btn" type="button" title="Back to typing test">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-caret"></span>
+        </span>
+        <span class="brand-text">type<span class="accent">site</span></span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="test" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          <span>test</span>
+        </button>
+        <button class="nav-btn" data-view="leaderboard" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>leaderboard</span>
+        </button>
+        <button class="nav-btn hidden" id="nav-profile-btn" data-view="profile" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>my stats</span>
+        </button>
+      </nav>
+
+      <div class="auth-bar" id="auth-bar">
+        <button class="btn btn-ghost" id="open-auth-btn" type="button">sign in</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW: TYPING TEST -->
+      <section class="view active" id="view-test" aria-label="Typing test">
+        <!-- Typing Arena -->
+        <div class="arena" id="typing-arena">
+          <div class="mode-strip">
+            <div class="mode-pill">
+              <span class="dot"></span>
+              <span>50 words</span>
+              <span class="sep">·</span>
+              <span>lowercase</span>
+              <span class="sep">·</span>
+              <span>no punctuation</span>
+            </div>
+            <div class="personal-target hidden" id="personal-target"></div>
+          </div>
+
+          <div class="live-hud" id="live-hud">
+            <div class="hud-item">
+              <span class="hud-value accent" id="hud-progress">0/50</span>
+            </div>
+            <div class="hud-item hud-secondary">
+              <span class="hud-value" id="hud-wpm">0</span>
+              <span class="hud-label">wpm</span>
+            </div>
+            <div class="hud-item hud-secondary">
+              <span class="hud-value" id="hud-time">0.0s</span>
+            </div>
+          </div>
+
+          <div class="words-stage" id="words-stage" tabindex="0">
+            <input
+              type="text"
+              id="typing-input"
+              class="hidden-input"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-label="Typing input"
+            />
+            <div class="words-viewport" id="words-viewport">
+              <div class="caret" id="caret"></div>
+              <div class="words-list" id="words-list"></div>
+            </div>
+            <div class="focus-overlay hidden" id="focus-overlay">
+              <span>click here or press any key to focus</span>
+            </div>
+          </div>
+
+          <div class="arena-controls">
+            <button class="icon-btn" id="restart-btn" type="button" title="New 50-word test (Tab)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>new test</span>
+            </button>
+            <span class="shortcut-hint"><kbd>tab</kbd> restart</span>
+          </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="result-panel hidden" id="result-panel">
+          <div class="result-banner hidden" id="result-banner"></div>
+
+          <div class="result-grid">
+            <div class="result-primary">
+              <div class="big-stat">
+                <span class="big-label">wpm</span>
+                <span class="big-value accent" id="res-wpm">0</span>
+              </div>
+              <div class="big-stat">
+                <span class="big-label">acc</span>
+                <span class="big-value" id="res-acc">0%</span>
+              </div>
+            </div>
+
+            <div class="result-chart-wrap">
+              <canvas id="wpm-chart" width="640" height="170"></canvas>
+            </div>
+          </div>
+
+          <div class="result-meta">
+            <div class="meta-item">
+              <span class="meta-label">raw</span>
+              <span class="meta-value" id="res-raw">0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">time</span>
+              <span class="meta-value" id="res-time">0s</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">characters</span>
+              <span class="meta-value" id="res-chars" title="correct / incorrect / extra / missed">0/0/0/0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">test</span>
+              <span class="meta-value">50 words</span>
+            </div>
+          </div>
+
+          <div class="guest-save-cta hidden" id="guest-save-cta">
+            <div class="guest-save-text">
+              <strong>log this run to the leaderboard</strong>
+              <span>sign in or create a quick account to save your <span id="guest-save-wpm"></span> wpm score.</span>
+            </div>
+            <button class="btn btn-primary" id="guest-save-btn" type="button">sign in &amp; save</button>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" id="next-test-btn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>next test</span>
+              <kbd>tab</kbd>
+            </button>
+            <button class="btn btn-ghost" id="res-leaderboard-btn" type="button">view leaderboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: LEADERBOARD -->
+      <section class="view" id="view-leaderboard" aria-label="Leaderboard">
+        <div class="section-header">
+          <div>
+            <h1>NU ITS leaderboard</h1>
+            <p class="subtitle">50-word lowercase sprint · 75% min accuracy</p>
+          </div>
+          <div class="summary-pills" id="lb-summary"></div>
+        </div>
+
+        <div class="subtabs" role="tablist">
+          <button class="subtab active" data-scope="all" type="button">all-time best</button>
+          <button class="subtab" data-scope="week" type="button">this week</button>
+          <button class="subtab" data-scope="recent" type="button">recent runs</button>
+        </div>
+
+        <!-- Podium -->
+        <div class="podium hidden" id="lb-podium"></div>
+
+        <!-- Standings Table -->
+        <div class="card table-card" id="lb-table-wrap">
+          <div class="empty-state hidden" id="lb-empty">
+            <p>no qualified runs yet. be the first on the board!</p>
+            <button class="btn btn-primary" id="lb-start-btn" type="button">take the 50-word test</button>
+          </div>
+          <table class="data-table hidden" id="lb-table">
+            <thead>
+              <tr>
+                <th class="col-rank">#</th>
+                <th>typist</th>
+                <th class="num">best wpm</th>
+                <th class="num">acc</th>
+                <th class="num hide-sm">avg wpm</th>
+                <th class="num hide-sm">runs</th>
+                <th class="num hide-md">set</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+
+          <table class="data-table hidden" id="recent-table">
+            <thead>
+              <tr>
+                <th>typist</th>
+                <th class="num">wpm</th>
+                <th class="num">raw</th>
+                <th class="num">acc</th>
+                <th class="num hide-sm">time</th>
+                <th class="num">when</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: PROFILE / HISTORY -->
+      <section class="view" id="view-profile" aria-label="Player profile">
+        <div class="profile-topbar">
+          <button class="link-btn hidden" id="profile-back-btn" type="button">← back to leaderboard</button>
+        </div>
+
+        <div class="profile-header">
+          <div class="profile-identity">
+            <div class="avatar-lg" id="profile-avatar">?</div>
+            <div>
+              <h1 id="profile-display-name">—</h1>
+              <p class="subtitle" id="profile-username">@—</p>
+            </div>
+          </div>
+          <div class="profile-rank-badge" id="profile-rank-badge">unranked</div>
+        </div>
+
+        <div class="stat-cards" id="profile-stats"></div>
+
+        <div class="card table-card">
+          <div class="card-title">recent attempts</div>
+          <div class="empty-state hidden" id="profile-empty">
+            <p>no attempts recorded yet.</p>
+          </div>
+          <table class="data-table hidden" id="profile-table">
+            <thead>
+              <tr>
+                <th class="num">wpm</th>
+                <th class="num">raw</th>
+                <th class="num">acc</th>
+                <th class="num">time</th>
+                <th>status</th>
+                <th class="num">date</th>
+              </tr>
+            </thead>
+            <tbody id="profile-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>made without love by barron</span>
+      <span class="footer-keys"><kbd>tab</kbd> new test · <kbd>esc</kbd> close dialog</span>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">sign in</h2>
+        <button class="close-btn" id="close-auth-btn" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login" type="button">sign in</button>
+        <button class="auth-tab" data-auth-mode="register" type="button">create account</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="auth-username">username</label>
+          <input id="auth-username" name="username" type="text" autocomplete="username" placeholder="e.g. barron" required />
+        </div>
+
+        <div class="field hidden" id="field-display-name">
+          <label for="auth-display-name">display name <span class="muted">(optional)</span></label>
+          <input id="auth-display-name" name="display_name" type="text" placeholder="e.g. Barron V." maxlength="32" />
+        </div>
+
+        <div class="field">
+          <label for="auth-password">password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="minimum 4 characters" required />
+        </div>
+
+        <div class="form-error hidden" id="auth-error"></div>
+
+        <button class="btn btn-primary btn-block" id="auth-submit-btn" type="submit">sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
